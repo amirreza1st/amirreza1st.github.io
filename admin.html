@@ -9,25 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
-
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bg:#f8fafc; --bg-2:#fff; --bg-3:#f1f5f9; --bg-4:#e2e8f0;
-  --fg:#0f172a; --fg-dim:#475569; --fg-dimmer:#94a3b8;
-  --line:#e2e8f0; --line-2:#cbd5e1;
-  --brand:#0ea5e9; --brand-2:#3b82f6; --brand-3:#06b6d4;
-  --brand-glow:rgba(14,165,233,0.25);
-  --success:#10b981; --danger:#ef4444; --warning:#f59e0b;
-  --radius:14px; --radius-sm:10px; --radius-lg:20px;
-  --ease:cubic-bezier(.4,0,.2,1); --t:.25s var(--ease);
-  --font:'Inter','Vazirmatn',system-ui,-apple-system,sans-serif;
-}
-html[data-theme="dark"]{
-  --bg:#0a1628; --bg-2:#0f1f35; --bg-3:#152840; --bg-4:#1e3a5f;
-  --fg:#f0f9ff; --fg-dim:#94a3b8; --fg-dimmer:#64748b;
-  --line:#1e3a5f; --line-2:#2d4a6e;
-  --brand-glow:rgba(14,165,233,0.4);
-}
+:root{--bg:#f8fafc;--bg-2:#fff;--bg-3:#f1f5f9;--bg-4:#e2e8f0;--fg:#0f172a;--fg-dim:#475569;--fg-dimmer:#94a3b8;--line:#e2e8f0;--line-2:#cbd5e1;--brand:#0ea5e9;--brand-2:#3b82f6;--brand-3:#06b6d4;--brand-glow:rgba(14,165,233,0.25);--success:#10b981;--danger:#ef4444;--warning:#f59e0b;--radius:14px;--radius-sm:10px;--radius-lg:20px;--ease:cubic-bezier(.4,0,.2,1);--t:.25s var(--ease);--font:'Inter','Vazirmatn',system-ui,sans-serif;}
+html[data-theme="dark"]{--bg:#0a1628;--bg-2:#0f1f35;--bg-3:#152840;--bg-4:#1e3a5f;--fg:#f0f9ff;--fg-dim:#94a3b8;--fg-dimmer:#64748b;--line:#1e3a5f;--line-2:#2d4a6e;--brand-glow:rgba(14,165,233,0.4);}
 html[dir="rtl"]{--font:'Vazirmatn','Inter',system-ui,sans-serif;}
 html,body{min-height:100%;overflow-x:hidden;}
 body{font-family:var(--font);background:var(--bg);color:var(--fg);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t);}
@@ -40,32 +24,10 @@ img{max-width:100%;display:block;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:5px;}
 ::-webkit-scrollbar-thumb:hover{background:var(--brand);}
-
-/* ============ LOGIN SCREEN ============ */
-.login-screen{
-  position:fixed;inset:0;z-index:100;
-  display:flex;align-items:center;justify-content:center;
-  padding:20px;
-  background:linear-gradient(135deg,#0ea5e9,#3b82f6);
-  transition:opacity var(--t),visibility var(--t);
-}
+.login-screen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0ea5e9,#3b82f6);transition:opacity var(--t),visibility var(--t);}
 .login-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
-.login-box{
-  width:100%;max-width:420px;
-  background:var(--bg-2);
-  border-radius:var(--radius-lg);
-  padding:36px 32px;
-  box-shadow:0 40px 100px rgba(0,0,0,0.3);
-  text-align:center;
-}
-.login-logo{
-  width:64px;height:64px;border-radius:16px;
-  background:linear-gradient(135deg,var(--brand),var(--brand-3));
-  display:flex;align-items:center;justify-content:center;
-  color:#fff;font-size:1.8rem;font-weight:900;
-  margin:0 auto 20px;
-  box-shadow:0 10px 30px var(--brand-glow);
-}
+.login-box{width:100%;max-width:420px;background:var(--bg-2);border-radius:var(--radius-lg);padding:36px 32px;box-shadow:0 40px 100px rgba(0,0,0,0.3);text-align:center;}
+.login-logo{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-3));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.8rem;font-weight:900;margin:0 auto 20px;box-shadow:0 10px 30px var(--brand-glow);}
 .login-box h1{font-size:1.4rem;font-weight:900;margin-bottom:6px;letter-spacing:-0.02em;}
 .login-box p{font-size:0.85rem;color:var(--fg-dim);margin-bottom:24px;}
 .login-field{margin-bottom:14px;text-align:right;}
@@ -76,7 +38,6 @@ img{max-width:100%;display:block;}
 textarea.input{resize:vertical;min-height:100px;line-height:1.6;}
 .login-err{color:var(--danger);font-size:0.82rem;font-weight:600;min-height:1.2em;margin:8px 0;text-align:right;}
 .login-hint{font-size:0.75rem;color:var(--fg-dimmer);margin-top:16px;padding-top:16px;border-top:1px solid var(--line);}
-
 .btn{padding:10px 20px;border-radius:var(--radius-sm);font-weight:700;font-size:0.88rem;transition:all var(--t);display:inline-flex;align-items:center;gap:8px;justify-content:center;}
 .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;box-shadow:0 4px 16px var(--brand-glow);}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--brand-glow);}
@@ -86,20 +47,9 @@ textarea.input{resize:vertical;min-height:100px;line-height:1.6;}
 .btn-danger:hover{background:#dc2626;}
 .btn-block{width:100%;}
 .btn svg{width:16px;height:16px;fill:currentColor;}
-
-/* ============ APP LAYOUT ============ */
 .app{display:none;min-height:100vh;flex-direction:column;}
 .app.active{display:flex;}
-
-/* Topbar */
-.topbar{
-  position:sticky;top:0;z-index:50;
-  background:rgba(248,250,252,0.85);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);
-  padding:12px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(248,250,252,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
 html[data-theme="dark"] .topbar{background:rgba(10,22,40,0.85);}
 .topbar-left{display:flex;align-items:center;gap:12px;}
 .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.1rem;letter-spacing:-0.02em;}
@@ -112,55 +62,38 @@ html[data-theme="dark"] .topbar{background:rgba(10,22,40,0.85);}
 .icon-btn svg{width:18px;height:18px;fill:currentColor;}
 .user-chip{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);font-size:0.82rem;font-weight:600;}
 .user-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-3));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:0.8rem;}
-
-/* Layout */
 .layout{flex:1;display:flex;max-width:1400px;width:100%;margin:0 auto;padding:20px;gap:20px;}
-
-/* Sidebar */
 .sidebar{width:240px;flex-shrink:0;display:flex;flex-direction:column;gap:6px;position:sticky;top:80px;align-self:flex-start;}
-.sidebar-btn{
-  display:flex;align-items:center;gap:10px;
-  padding:12px 16px;border-radius:var(--radius-sm);
-  font-size:0.9rem;font-weight:600;color:var(--fg-dim);
-  transition:all var(--t);text-align:right;
-}
+.sidebar-btn{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--radius-sm);font-size:0.9rem;font-weight:600;color:var(--fg-dim);transition:all var(--t);text-align:right;}
 .sidebar-btn:hover{background:var(--bg-2);color:var(--fg);}
 .sidebar-btn.active{background:var(--brand);color:#fff;box-shadow:0 4px 14px var(--brand-glow);}
 .sidebar-btn svg{width:18px;height:18px;fill:currentColor;flex-shrink:0;}
 .sidebar-divider{height:1px;background:var(--line);margin:8px 0;}
-
-/* Main */
 .main{flex:1;min-width:0;}
-
-/* Page */
 .page{display:none;}
 .page.active{display:block;animation:fadeIn 0.3s var(--ease);}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
 .page-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:16px;flex-wrap:wrap;}
 .page-head h2{font-size:1.5rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:4px;}
 .page-head p{font-size:0.85rem;color:var(--fg-dim);}
-
-/* Stats cards */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:24px;}
 .stat-card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;transition:all var(--t);}
 .stat-card:hover{border-color:var(--brand);transform:translateY(-2px);}
 .stat-card .lbl{font-size:0.75rem;font-weight:600;color:var(--fg-dim);margin-bottom:6px;}
 .stat-card .val{font-size:1.8rem;font-weight:900;color:var(--brand);letter-spacing:-0.02em;line-height:1;}
 .stat-card .sub{font-size:0.72rem;color:var(--fg-dimmer);margin-top:6px;}
-
-/* Cards / Table */
 .card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
 .toolbar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
 .toolbar .input{flex:1;min-width:200px;padding:8px 14px;font-size:0.85rem;}
 .toolbar select{padding:8px 14px;border-radius:var(--radius-sm);background:var(--bg-3);border:1px solid var(--line);color:var(--fg);font-family:inherit;font-size:0.85rem;font-weight:600;outline:none;cursor:pointer;}
-
 .prompt-list{display:flex;flex-direction:column;}
 .prompt-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line);transition:background var(--t);}
 .prompt-row:last-child{border-bottom:none;}
 .prompt-row:hover{background:var(--bg-3);}
 .row-cat{width:36px;height:36px;border-radius:10px;background:var(--bg-3);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
 .row-main{flex:1;min-width:0;}
-.row-title{font-weight:700;font-size:0.92rem;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.row-title{font-weight:700;font-size:0.92rem;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px;}
+.row-star{color:var(--warning);font-size:0.85rem;}
 .row-preview{font-size:0.78rem;color:var(--fg-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .row-meta{font-size:0.72rem;color:var(--fg-dimmer);font-weight:600;white-space:nowrap;}
 .row-actions{display:flex;gap:4px;flex-shrink:0;}
@@ -168,19 +101,17 @@ html[data-theme="dark"] .topbar{background:rgba(10,22,40,0.85);}
 .row-action:hover{background:var(--bg-2);color:var(--brand);}
 .row-action.danger:hover{background:var(--danger);color:#fff;}
 .row-action svg{width:16px;height:16px;fill:currentColor;}
-
 .empty{padding:60px 20px;text-align:center;color:var(--fg-dimmer);}
-.empty svg{width:48px;height:48px;fill:currentColor;opacity:0.3;margin-bottom:12px;}
 .empty h3{font-size:1rem;font-weight:700;color:var(--fg-dim);margin-bottom:6px;}
 .empty p{font-size:0.85rem;}
-
-/* Form */
 .form-group{margin-bottom:16px;}
 .form-group label{display:block;font-size:0.82rem;font-weight:600;color:var(--fg-dim);margin-bottom:6px;}
 .form-group .hint{font-size:0.72rem;color:var(--fg-dimmer);margin-top:4px;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-
-/* ============ MODAL ============ */
+.checkbox-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius-sm);cursor:pointer;transition:all var(--t);}
+.checkbox-row:hover{border-color:var(--brand);}
+.checkbox-row input{width:18px;height:18px;accent-color:var(--brand);cursor:pointer;}
+.checkbox-row label{cursor:pointer;font-size:0.88rem;font-weight:600;color:var(--fg);}
 .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity var(--t);}
 .modal-overlay.open{opacity:1;pointer-events:auto;}
 .modal{width:100%;max-width:600px;max-height:90vh;overflow-y:auto;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;transform:translateY(20px) scale(0.96);opacity:0;transition:transform 0.35s var(--ease),opacity 0.35s var(--ease);box-shadow:0 40px 100px rgba(0,0,0,0.3);position:relative;}
@@ -190,8 +121,6 @@ html[data-theme="dark"] .topbar{background:rgba(10,22,40,0.85);}
 .modal-close{width:36px;height:36px;border-radius:50%;background:var(--bg-3);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all var(--t);}
 .modal-close:hover{background:var(--danger);color:#fff;transform:rotate(90deg);}
 .modal-actions{display:flex;gap:10px;justify-content:flex-start;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap;}
-
-/* ============ TOAST ============ */
 #toasts{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:calc(100% - 32px);max-width:400px;}
 .toast{padding:12px 18px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);font-size:0.88rem;font-weight:600;box-shadow:0 10px 40px rgba(0,0,0,0.15);animation:toastIn 0.3s var(--ease);display:flex;align-items:center;gap:10px;}
 .toast.success{border-right:3px solid var(--success);}
@@ -200,217 +129,96 @@ html[data-theme="dark"] .topbar{background:rgba(10,22,40,0.85);}
 .toast.out{animation:toastOut 0.3s var(--ease) forwards;}
 @keyframes toastIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
 @keyframes toastOut{to{opacity:0;transform:translateY(-10px);}}
-
-/* ============ CONFIRM ============ */
 .confirm-body{font-size:0.9rem;color:var(--fg-dim);margin-bottom:20px;line-height:1.7;}
-
-/* ============ MOBILE ============ */
-@media (max-width:900px){
-  .sidebar{display:none;}
-  .layout{padding:12px;}
-  .page-head h2{font-size:1.2rem;}
-  .row-meta{display:none;}
-}
-@media (max-width:600px){
-  .topbar{padding:10px 14px;}
-  .user-chip span{display:none;}
-  .stats-grid{grid-template-columns:1fr 1fr;}
-  .form-row{grid-template-columns:1fr;}
-  .modal{padding:20px;}
-}
+@media (max-width:900px){.sidebar{display:none;}.layout{padding:12px;}.page-head h2{font-size:1.2rem;}.row-meta{display:none;}}
+@media (max-width:600px){.topbar{padding:10px 14px;}.user-chip span{display:none;}.stats-grid{grid-template-columns:1fr 1fr;}.form-row{grid-template-columns:1fr;}.modal{padding:20px;}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}
 </style>
 </head>
 <body>
 
-<!-- ============ LOGIN SCREEN ============ -->
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
     <div class="login-logo">B</div>
     <h1>پنل ادمین Blu Prompt</h1>
     <p>برای دسترسی، رمز ادمین را وارد کن</p>
     <form id="loginForm">
-      <div class="login-field">
-        <label>رمز ادمین</label>
-        <input type="password" class="input" id="adminKey" placeholder="رمز را وارد کن..." autocomplete="current-password">
-      </div>
+      <div class="login-field"><label>رمز ادمین</label><input type="password" class="input" id="adminKey" placeholder="رمز را وارد کن..." autocomplete="current-password"></div>
       <div class="login-err" id="loginErr"></div>
       <button type="submit" class="btn btn-primary btn-block">ورود به پنل</button>
     </form>
-    <div class="login-hint">
-      🔒 رمز پیش‌فرض: <strong>blu123</strong> — بعد از ورود، از بخش «تنظیمات» عوضش کن.
-    </div>
+    <div class="login-hint">🔒 رمز پیش‌فرض: <strong>blu123</strong> — بعد از ورود، از بخش «تنظیمات» عوضش کن.</div>
   </div>
 </div>
 
-<!-- ============ APP ============ -->
 <div class="app" id="app">
-
-  <!-- Topbar -->
   <div class="topbar">
     <div class="topbar-left">
-      <div class="logo">
-        <div class="logo-mark">B</div>
-        <div class="logo-text"><span class="blu">Blu</span>Prompt</div>
-      </div>
+      <div class="logo"><div class="logo-mark">B</div><div class="logo-text"><span class="blu">Blu</span>Prompt</div></div>
       <span class="badge">پنل ادمین</span>
     </div>
     <div class="topbar-right">
-      <button class="icon-btn" id="themeBtn" aria-label="تغییر تم">
-        <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
-      </button>
-      <button class="icon-btn" id="viewSiteBtn" aria-label="مشاهده سایت" title="مشاهده سایت">
-        <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-      </button>
-      <div class="user-chip">
-        <div class="user-avatar">A</div>
-        <span>ادمین</span>
-      </div>
-      <button class="icon-btn" id="logoutBtn" aria-label="خروج" title="خروج">
-        <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
-      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر تم"><svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg></button>
+      <button class="icon-btn" id="viewSiteBtn" aria-label="مشاهده سایت" title="مشاهده سایت"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></button>
+      <div class="user-chip"><div class="user-avatar">A</div><span>ادمین</span></div>
+      <button class="icon-btn" id="logoutBtn" aria-label="خروج" title="خروج"><svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg></button>
     </div>
   </div>
-
-  <!-- Layout -->
   <div class="layout">
-
-    <!-- Sidebar -->
     <aside class="sidebar">
-      <button class="sidebar-btn active" data-page="dashboard">
-        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
-        داشبورد
-      </button>
-      <button class="sidebar-btn" data-page="prompts">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-        پرامپت‌ها
-      </button>
-      <button class="sidebar-btn" data-page="categories">
-        <svg viewBox="0 0 24 24"><path d="M12 2l-5.5 9h11z"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M3 13.5h8v8H3z"/></svg>
-        دسته‌بندی‌ها
-      </button>
-      <button class="sidebar-btn" data-page="messages">
-        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
-        پیام‌ها
-      </button>
+      <button class="sidebar-btn active" data-page="dashboard"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg> داشبورد</button>
+      <button class="sidebar-btn" data-page="prompts"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> پرامپت‌ها</button>
+      <button class="sidebar-btn" data-page="categories"><svg viewBox="0 0 24 24"><path d="M12 2l-5.5 9h11z"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M3 13.5h8v8H3z"/></svg> دسته‌بندی‌ها</button>
+      <button class="sidebar-btn" data-page="messages"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg> پیام‌ها</button>
       <div class="sidebar-divider"></div>
-      <button class="sidebar-btn" data-page="settings">
-        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-        تنظیمات
-      </button>
+      <button class="sidebar-btn" data-page="settings"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg> تنظیمات</button>
     </aside>
-
-    <!-- Main -->
     <main class="main">
-
-      <!-- ============ DASHBOARD ============ -->
+      <!-- DASHBOARD -->
       <div class="page active" data-page-content="dashboard">
-        <div class="page-head">
-          <div>
-            <h2>داشبورد</h2>
-            <p>نمای کلی از وضعیت سایت</p>
-          </div>
-        </div>
+        <div class="page-head"><div><h2>داشبورد</h2><p>نمای کلی از وضعیت سایت</p></div></div>
         <div class="stats-grid">
           <div class="stat-card"><div class="lbl">کل پرامپت‌ها</div><div class="val" id="dashTotal">0</div><div class="sub">در کتابخانه</div></div>
           <div class="stat-card"><div class="lbl">دسته‌بندی‌ها</div><div class="val" id="dashCats">0</div><div class="sub">فعال</div></div>
           <div class="stat-card"><div class="lbl">پیام‌ها</div><div class="val" id="dashMsgs">0</div><div class="sub">تماس با ما</div></div>
           <div class="stat-card"><div class="lbl">ذخیره‌شده</div><div class="val" id="dashSaved">0</div><div class="sub">توسط بازدیدکننده</div></div>
         </div>
-
         <div class="card">
-          <div class="toolbar">
-            <strong style="font-size:0.92rem">آخرین پرامپت‌ها</strong>
-            <div style="flex:1"></div>
-            <button class="btn btn-outline btn-sm" id="dashGoPrompts">مشاهده همه</button>
-          </div>
+          <div class="toolbar"><strong style="font-size:0.92rem">آخرین پرامپت‌ها</strong><div style="flex:1"></div><button class="btn btn-outline" id="dashGoPrompts" style="padding:7px 14px;font-size:0.8rem">مشاهده همه</button></div>
           <div class="prompt-list" id="dashList"></div>
         </div>
       </div>
-
-      <!-- ============ PROMPTS ============ -->
+      <!-- PROMPTS -->
       <div class="page" data-page-content="prompts">
-        <div class="page-head">
-          <div>
-            <h2>مدیریت پرامپت‌ها</h2>
-            <p>افزودن، ویرایش و حذف پرامپت‌ها</p>
-          </div>
-          <button class="btn btn-primary" id="addPromptBtn">
-            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-            پرامپت جدید
-          </button>
-        </div>
-
+        <div class="page-head"><div><h2>مدیریت پرامپت‌ها</h2><p>افزودن، ویرایش و حذف پرامپت‌ها</p></div><button class="btn btn-primary" id="addPromptBtn"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> پرامپت جدید</button></div>
         <div class="card">
           <div class="toolbar">
             <input class="input" id="promptSearch" placeholder="جستجو در عنوان یا متن...">
-            <select id="promptCatFilter">
-              <option value="all">همه دسته‌ها</option>
-            </select>
+            <select id="promptCatFilter"><option value="all">همه دسته‌ها</option></select>
           </div>
           <div class="prompt-list" id="promptList"></div>
         </div>
       </div>
-
-      <!-- ============ CATEGORIES ============ -->
+      <!-- CATEGORIES -->
       <div class="page" data-page-content="categories">
-        <div class="page-head">
-          <div>
-            <h2>دسته‌بندی‌ها</h2>
-            <p>مدیریت دسته‌بندی پرامپت‌ها</p>
-          </div>
-          <button class="btn btn-primary" id="addCatBtn">
-            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-            دسته جدید
-          </button>
-        </div>
-        <div class="card">
-          <div class="prompt-list" id="catList"></div>
-        </div>
+        <div class="page-head"><div><h2>دسته‌بندی‌ها</h2><p>مدیریت دسته‌بندی پرامپت‌ها</p></div><button class="btn btn-primary" id="addCatBtn"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> دسته جدید</button></div>
+        <div class="card"><div class="prompt-list" id="catList"></div></div>
       </div>
-
-      <!-- ============ MESSAGES ============ -->
+      <!-- MESSAGES -->
       <div class="page" data-page-content="messages">
-        <div class="page-head">
-          <div>
-            <h2>پیام‌ها</h2>
-            <p>پیام‌های دریافت‌شده از فرم تماس</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="prompt-list" id="msgList"></div>
-        </div>
+        <div class="page-head"><div><h2>پیام‌ها</h2><p>پیام‌های دریافت‌شده از فرم تماس</p></div></div>
+        <div class="card"><div class="prompt-list" id="msgList"></div></div>
       </div>
-
-      <!-- ============ SETTINGS ============ -->
+      <!-- SETTINGS -->
       <div class="page" data-page-content="settings">
-        <div class="page-head">
-          <div>
-            <h2>تنظیمات</h2>
-            <p>تغییر رمز ادمین و مدیریت داده‌ها</p>
-          </div>
-        </div>
-
+        <div class="page-head"><div><h2>تنظیمات</h2><p>تغییر رمز ادمین و مدیریت داده‌ها</p></div></div>
         <div class="card" style="padding:24px;margin-bottom:16px">
           <h3 style="font-size:1rem;font-weight:800;margin-bottom:16px">🔑 تغییر رمز ادمین</h3>
-          <div class="form-group">
-            <label>رمز فعلی</label>
-            <input type="password" class="input" id="oldKey" placeholder="رمز فعلی...">
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>رمز جدید</label>
-              <input type="password" class="input" id="newKey" placeholder="حداقل ۴ کاراکتر...">
-            </div>
-            <div class="form-group">
-              <label>تکرار رمز جدید</label>
-              <input type="password" class="input" id="newKey2" placeholder="تکرار...">
-            </div>
-          </div>
+          <div class="form-group"><label>رمز فعلی</label><input type="password" class="input" id="oldKey" placeholder="رمز فعلی..."></div>
+          <div class="form-row"><div class="form-group"><label>رمز جدید</label><input type="password" class="input" id="newKey" placeholder="حداقل ۴ کاراکتر..."></div><div class="form-group"><label>تکرار رمز جدید</label><input type="password" class="input" id="newKey2" placeholder="تکرار..."></div></div>
           <div class="login-err" id="settingsErr"></div>
           <button class="btn btn-primary" id="changeKeyBtn">ذخیره رمز جدید</button>
         </div>
-
         <div class="card" style="padding:24px;margin-bottom:16px">
           <h3 style="font-size:1rem;font-weight:800;margin-bottom:8px">📦 مدیریت داده‌ها</h3>
           <p style="font-size:0.85rem;color:var(--fg-dim);margin-bottom:16px">پشتیبان‌گیری یا بازنشانی داده‌ها</p>
@@ -421,94 +229,50 @@ html[data-theme="dark"] .topbar{background:rgba(10,22,40,0.85);}
           </div>
           <input type="file" id="importFile" accept=".json" style="display:none">
         </div>
-
-        <div class="card" style="padding:24px">
-          <h3 style="font-size:1rem;font-weight:800;margin-bottom:8px">ℹ️ درباره</h3>
-          <p style="font-size:0.85rem;color:var(--fg-dim);line-height:1.8">
-            Blu Prompt — نسخه ۱.۰<br>
-            ذخیره‌سازی: localStorage (فعلاً)<br>
-            برای اتصال به بک‌اند، تابع <code style="background:var(--bg-3);padding:2px 6px;border-radius:4px">DataLayer</code> را در سورس تغییر بده.
-          </p>
-        </div>
+        <div class="card" style="padding:24px"><h3 style="font-size:1rem;font-weight:800;margin-bottom:8px">ℹ️ درباره</h3><p style="font-size:0.85rem;color:var(--fg-dim);line-height:1.8">Blu Prompt — نسخه ۲.۰<br>ذخیره‌سازی: localStorage<br>برای اتصال به بک‌اند، تابع DataLayer را تغییر بده.</p></div>
       </div>
-
     </main>
   </div>
 </div>
 
-<!-- ============ PROMPT MODAL ============ -->
+<!-- PROMPT MODAL -->
 <div class="modal-overlay" id="promptModal">
   <div class="modal">
-    <div class="modal-head">
-      <h3 id="promptModalTitle">پرامپت جدید</h3>
-      <button class="modal-close" id="promptModalClose">✕</button>
-    </div>
+    <div class="modal-head"><h3 id="promptModalTitle">پرامپت جدید</h3><button class="modal-close" id="promptModalClose">✕</button></div>
     <form id="promptForm">
       <input type="hidden" id="promptId">
-      <div class="form-group">
-        <label>عنوان</label>
-        <input class="input" id="pTitle" required placeholder="مثلاً: نویسنده خلاق">
-      </div>
+      <div class="form-group"><label>عنوان *</label><input class="input" id="pTitle" required placeholder="مثلاً: نویسنده خلاق"></div>
       <div class="form-row">
-        <div class="form-group">
-          <label>دسته‌بندی</label>
-          <select class="input" id="pCategory" required></select>
-        </div>
-        <div class="form-group">
-          <label>مدل هدف</label>
-          <input class="input" id="pModel" placeholder="ChatGPT / Claude / ...">
-        </div>
+        <div class="form-group"><label>دسته‌بندی *</label><select class="input" id="pCategory" required></select></div>
+        <div class="form-group"><label>مدل هدف</label><input class="input" id="pModel" placeholder="ChatGPT / Claude / ..."></div>
       </div>
-      <div class="form-group">
-        <label>متن پرامپت</label>
-        <textarea class="input" id="pPrompt" required placeholder="متن کامل پرامپت..."></textarea>
-        <div class="hint">می‌توانی از [placeholder] برای بخش‌های متغیر استفاده کنی.</div>
-      </div>
-      <div class="modal-actions">
-        <button type="submit" class="btn btn-primary">💾 ذخیره</button>
-        <button type="button" class="btn btn-outline" id="promptCancel">انصراف</button>
-      </div>
+      <div class="form-group"><label>برچسب‌ها (با کاما جدا کن)</label><input class="input" id="pTags" placeholder="داستان, خلاقیت, نویسندگی"></div>
+      <div class="form-group"><label>متن پرامپت *</label><textarea class="input" id="pPrompt" required placeholder="متن کامل پرامپت..."></textarea><div class="hint">می‌توانی از [placeholder] برای بخش‌های متغیر استفاده کنی.</div></div>
+      <div class="checkbox-row"><input type="checkbox" id="pFeatured"><label for="pFeatured">⭐ نمایش در بخش «پرامپت‌های ویژه»</label></div>
+      <div class="modal-actions"><button type="submit" class="btn btn-primary">💾 ذخیره</button><button type="button" class="btn btn-outline" id="promptCancel">انصراف</button></div>
     </form>
   </div>
 </div>
 
-<!-- ============ CATEGORY MODAL ============ -->
+<!-- CATEGORY MODAL -->
 <div class="modal-overlay" id="catModal">
   <div class="modal" style="max-width:420px">
-    <div class="modal-head">
-      <h3 id="catModalTitle">دسته جدید</h3>
-      <button class="modal-close" id="catModalClose">✕</button>
-    </div>
+    <div class="modal-head"><h3 id="catModalTitle">دسته جدید</h3><button class="modal-close" id="catModalClose">✕</button></div>
     <form id="catForm">
       <input type="hidden" id="catId">
-      <div class="form-group">
-        <label>نام دسته</label>
-        <input class="input" id="catName" required placeholder="مثلاً: نویسندگی">
-      </div>
-      <div class="form-group">
-        <label>آیکون (اموجی)</label>
-        <input class="input" id="catIcon" placeholder="✍️" maxlength="4">
-      </div>
-      <div class="modal-actions">
-        <button type="submit" class="btn btn-primary">💾 ذخیره</button>
-        <button type="button" class="btn btn-outline" id="catCancel">انصراف</button>
-      </div>
+      <div class="form-group"><label>نام دسته</label><input class="input" id="catName" required placeholder="مثلاً: نویسندگی"></div>
+      <div class="form-group"><label>آیکون (اموجی)</label><input class="input" id="catIcon" placeholder="✍️" maxlength="4"></div>
+      <div class="modal-actions"><button type="submit" class="btn btn-primary">💾 ذخیره</button><button type="button" class="btn btn-outline" id="catCancel">انصراف</button></div>
     </form>
   </div>
 </div>
 
-<!-- ============ CONFIRM MODAL ============ -->
+<!-- CONFIRM -->
 <div class="modal-overlay" id="confirmModal">
   <div class="modal" style="max-width:420px">
-    <div class="modal-head">
-      <h3 id="confirmTitle">تأیید</h3>
-      <button class="modal-close" id="confirmClose">✕</button>
-    </div>
+    <div class="modal-head"><h3 id="confirmTitle">تأیید</h3><button class="modal-close" id="confirmClose">✕</button></div>
     <p class="confirm-body" id="confirmBody">مطمئنی؟</p>
-    <div class="modal-actions">
-      <button class="btn btn-danger" id="confirmYes">بله، حذف کن</button>
-      <button class="btn btn-outline" id="confirmNo">انصراف</button>
-    </div>
+    <div class="modal-actions"><button class="btn btn-danger" id="confirmYes">بله، حذف کن</button><button class="btn btn-outline" id="confirmNo">انصراف</button></div>
   </div>
 </div>
 
@@ -516,527 +280,331 @@ html[data-theme="dark"] .topbar{background:rgba(10,22,40,0.85);}
 
 <script>
 'use strict';
-
-/* ============================================================
-   DATA LAYER (localStorage — بعداً به Firebase/API وصل می‌شود)
-   ============================================================
-   برای اتصال به بک‌اند، فقط تابع‌های این آبجکت را عوض کن.
-   مثلاً:
-     DataLayer.getPrompts = async () => {
-       const r = await fetch('/api/prompts');
-       return r.json();
-     }
-   ============================================================ */
-const DataLayer = {
-  KEYS: {
-    prompts: 'blu_prompts',
-    categories: 'blu_categories',
-    messages: 'blu_messages',
-    saved: 'blu_saved',
-    adminKey: 'blu_admin_key',
-    session: 'blu_admin_session'
-  },
-  read(key, def) {
-    try { const v = localStorage.getItem(key); return v === null ? def : JSON.parse(v); } catch { return def; }
-  },
-  write(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch { return false; }
-  },
-
-  getPrompts() { return this.read(this.KEYS.prompts, []); },
-  savePrompts(list) { return this.write(this.KEYS.prompts, list); },
-
-  getCategories() { return this.read(this.KEYS.categories, []); },
-  saveCategories(list) { return this.write(this.KEYS.categories, list); },
-
-  getMessages() { return this.read(this.KEYS.messages, []); },
-  saveMessages(list) { return this.write(this.KEYS.messages, list); },
-
-  getSaved() { return this.read(this.KEYS.saved, []); },
-
-  getAdminKey() { return this.read(this.KEYS.adminKey, 'blu123'); },
-  setAdminKey(k) { return this.write(this.KEYS.adminKey, k); },
-
-  isLoggedIn() { return this.read(this.KEYS.session, false) === true; },
-  setLoggedIn(v) { return this.write(this.KEYS.session, v); }
+const DataLayer={
+  KEYS:{prompts:'blu_prompts',categories:'blu_categories',messages:'blu_messages',saved:'blu_saved',adminKey:'blu_admin_key',session:'blu_admin_session'},
+  read(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch{return d;}},
+  write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}},
+  getPrompts(){return this.read(this.KEYS.prompts,[]);},
+  savePrompts(l){return this.write(this.KEYS.prompts,l);},
+  getCategories(){return this.read(this.KEYS.categories,[]);},
+  saveCategories(l){return this.write(this.KEYS.categories,l);},
+  getMessages(){return this.read(this.KEYS.messages,[]);},
+  saveMessages(l){return this.write(this.KEYS.messages,l);},
+  getSaved(){return this.read(this.KEYS.saved,[]);},
+  getAdminKey(){return this.read(this.KEYS.adminKey,'blu123');},
+  setAdminKey(k){return this.write(this.KEYS.adminKey,k);},
+  isLoggedIn(){return this.read(this.KEYS.session,false)===true;},
+  setLoggedIn(v){return this.write(this.KEYS.session,v);}
 };
-
-/* ============================================================
-   HELPERS
-   ============================================================ */
-const $ = (s, ctx = document) => ctx.querySelector(s);
-const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
-function escapeText(str){ const d = document.createElement('div'); d.textContent = String(str); return d.innerHTML; }
-function toast(msg, type = 'info'){
-  const wrap = $('#toasts');
-  const el = document.createElement('div');
-  el.className = 'toast ' + type;
-  el.textContent = msg;
-  wrap.appendChild(el);
-  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, 2800);
-}
-function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-
-/* ============================================================
-   THEME
-   ============================================================ */
-function applyTheme(theme){
-  document.documentElement.setAttribute('data-theme', theme);
-  try { localStorage.setItem('blu_theme', JSON.stringify(theme)); } catch {}
-  const icon = $('#themeIcon');
-  if (theme === 'dark') {
-    icon.setAttribute('d', 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2v-2H2v2zm18 0h2v-2h-2v2zM11 2v2h2V2h-2zm0 18v2h2v-2h-2zM5.99 4.58 4.58 5.99l1.41 1.41 1.41-1.41-1.41-1.41zm12.02 12.02-1.41 1.41 1.41 1.41 1.41-1.41-1.41-1.41zM5.99 19.42l1.41 1.41 1.41-1.41-1.41-1.41-1.41 1.41zm12.02-12.02 1.41 1.41 1.41-1.41-1.41-1.41-1.41 1.41z');
-  } else {
-    icon.setAttribute('d', 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z');
-  }
-}
-function initTheme(){
-  let theme = 'light';
-  try { const v = localStorage.getItem('blu_theme'); if (v) theme = JSON.parse(v); } catch {}
-  applyTheme(theme);
-}
-initTheme();
-$('#themeBtn').addEventListener('click', () => {
-  const cur = document.documentElement.getAttribute('data-theme');
-  applyTheme(cur === 'dark' ? 'light' : 'dark');
-});
-
-/* ============================================================
-   DEFAULT CATEGORIES (اگر خالی بود)
-   ============================================================ */
-const DEFAULT_CATEGORIES = [
-  { id: 'writing', name: 'نویسه‌نویسی', icon: '✍️' },
-  { id: 'image', name: 'تصویرسازی', icon: '🎨' },
-  { id: 'code', name: 'برنامه‌نویسی', icon: '💻' },
-  { id: 'marketing', name: 'بازاریابی', icon: '📈' },
-  { id: 'education', name: 'آموزش', icon: '📚' },
-  { id: 'business', name: 'کسب‌وکار', icon: '💼' },
-  { id: 'personal', name: 'شخصی', icon: '🧠' }
-];
-if (!DataLayer.getCategories().length) {
-  DataLayer.saveCategories(DEFAULT_CATEGORIES);
-}
-
-/* ============================================================
-   LOGIN
-   ============================================================ */
-const loginScreen = $('#loginScreen');
-const app = $('#app');
-
-function showApp(){
-  loginScreen.classList.add('hidden');
-  app.classList.add('active');
-  initApp();
-}
-function showLogin(){
-  loginScreen.classList.remove('hidden');
-  app.classList.remove('active');
-}
-
-$('#loginForm').addEventListener('submit', e => {
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
+function escapeText(str){const d=document.createElement('div');d.textContent=String(str);return d.innerHTML;}
+function toast(msg,type='info'){const w=$('#toasts');const e=document.createElement('div');e.className='toast '+type;e.textContent=msg;w.appendChild(e);setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),300);},2800);}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function applyTheme(theme){document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('blu_theme',JSON.stringify(theme));}catch{}const i=$('#themeIcon');if(!i)return;if(theme==='dark'){i.setAttribute('d','M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2v-2H2v2zm18 0h2v-2h-2v2zM11 2v2h2V2h-2zm0 18v2h2v-2h-2zM5.99 4.58 4.58 5.99l1.41 1.41 1.41-1.41-1.41-1.41zm12.02 12.02-1.41 1.41 1.41 1.41 1.41-1.41-1.41-1.41zM5.99 19.42l1.41 1.41 1.41-1.41-1.41-1.41-1.41 1.41zm12.02-12.02 1.41 1.41 1.41-1.41-1.41-1.41-1.41 1.41z');}else{i.setAttribute('d','M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z');}}
+(function(){let t='light';try{const v=localStorage.getItem('blu_theme');if(v)t=JSON.parse(v);}catch{}applyTheme(t);})();
+$('#themeBtn').addEventListener('click',()=>{const c=document.documentElement.getAttribute('data-theme');applyTheme(c==='dark'?'light':'dark');});
+const DEFAULT_CATEGORIES=[{id:'writing',name:'نویسه‌نویسی',icon:'✍️'},{id:'image',name:'تصویرسازی',icon:'🎨'},{id:'code',name:'برنامه‌نویسی',icon:'💻'},{id:'marketing',name:'بازاریابی',icon:'📈'},{id:'education',name:'آموزش',icon:'📚'},{id:'business',name:'کسب‌وکار',icon:'💼'},{id:'personal',name:'شخصی',icon:'🧠'}];
+if(!DataLayer.getCategories().length)DataLayer.saveCategories(DEFAULT_CATEGORIES);
+const loginScreen=$('#loginScreen');
+const app=$('#app');
+function showApp(){loginScreen.classList.add('hidden');app.classList.add('active');initApp();}
+function showLogin(){loginScreen.classList.remove('hidden');app.classList.remove('active');}
+$('#loginForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const key = $('#adminKey').value.trim();
-  const err = $('#loginErr');
-  err.textContent = '';
-  if (!key) { err.textContent = 'رمز را وارد کن'; return; }
-  if (key === DataLayer.getAdminKey()) {
-    DataLayer.setLoggedIn(true);
-    $('#adminKey').value = '';
-    showApp();
-    toast('خوش آمدی ادمین 🖤', 'success');
-  } else {
-    err.textContent = 'رمز اشتباه است';
-  }
+  const key=$('#adminKey').value.trim();
+  const err=$('#loginErr');
+  err.textContent='';
+  if(!key){err.textContent='رمز را وارد کن';return;}
+  if(key===DataLayer.getAdminKey()){DataLayer.setLoggedIn(true);$('#adminKey').value='';showApp();toast('خوش آمدی ادمین 🖤','success');}
+  else{err.textContent='رمز اشتباه است';}
 });
-
-$('#logoutBtn').addEventListener('click', () => {
-  DataLayer.setLoggedIn(false);
-  showLogin();
-  toast('خارج شدی', 'info');
-});
-
-$('#viewSiteBtn').addEventListener('click', () => {
-  window.open('index.html', '_blank');
-});
-
-/* ============================================================
-   NAVIGATION
-   ============================================================ */
-let currentPage = 'dashboard';
-function gotoPage(page){
-  currentPage = page;
-  $$('.sidebar-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
-  $$('.page').forEach(p => p.classList.toggle('active', p.dataset.pageContent === page));
-  if (page === 'dashboard') renderDashboard();
-  if (page === 'prompts') renderPromptsPage();
-  if (page === 'categories') renderCategoriesPage();
-  if (page === 'messages') renderMessagesPage();
+$('#logoutBtn').addEventListener('click',()=>{DataLayer.setLoggedIn(false);showLogin();toast('خارج شدی','info');});
+$('#viewSiteBtn').addEventListener('click',()=>window.open('index.html','_blank'));
+let currentPage='dashboard';
+function gotoPage(p){
+  currentPage=p;
+  $$('.sidebar-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  $$('.page').forEach(x=>x.classList.toggle('active',x.dataset.pageContent===p));
+  if(p==='dashboard')renderDashboard();
+  if(p==='prompts')renderPromptsPage();
+  if(p==='categories')renderCategoriesPage();
+  if(p==='messages')renderMessagesPage();
 }
-$$('.sidebar-btn').forEach(b => {
-  b.addEventListener('click', () => gotoPage(b.dataset.page));
-});
-$('#dashGoPrompts').addEventListener('click', () => gotoPage('prompts'));
-
-/* ============================================================
-   DASHBOARD
-   ============================================================ */
+$$('.sidebar-btn').forEach(b=>b.addEventListener('click',()=>gotoPage(b.dataset.page)));
+$('#dashGoPrompts').addEventListener('click',()=>gotoPage('prompts'));
 function renderDashboard(){
-  const prompts = DataLayer.getPrompts();
-  const cats = DataLayer.getCategories();
-  const msgs = DataLayer.getMessages();
-  const saved = DataLayer.getSaved();
-
-  $('#dashTotal').textContent = prompts.length;
-  $('#dashCats').textContent = cats.length;
-  $('#dashMsgs').textContent = msgs.length;
-  $('#dashSaved').textContent = saved.length;
-
-  const list = $('#dashList');
-  list.innerHTML = '';
-  const recent = prompts.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 5);
-  if (!recent.length) {
-    list.innerHTML = '<div class="empty"><h3>هنوز پرامپتی نداری</h3><p>از بخش «پرامپت‌ها» اضافه کن.</p></div>';
-    return;
-  }
-  recent.forEach(p => {
-    const cat = cats.find(c => c.id === p.category) || { icon: '•', name: p.category };
-    const row = document.createElement('div');
-    row.className = 'prompt-row';
-    row.innerHTML = `
-      <div class="row-cat">${escapeText(cat.icon || '•')}</div>
-      <div class="row-main">
-        <div class="row-title">${escapeText(p.title)}</div>
-        <div class="row-preview">${escapeText((p.prompt || '').slice(0, 80))}</div>
-      </div>
-      <div class="row-meta">${escapeText(p.model || '—')}</div>
-    `;
+  const prompts=DataLayer.getPrompts();
+  const cats=DataLayer.getCategories();
+  const msgs=DataLayer.getMessages();
+  const saved=DataLayer.getSaved();
+  $('#dashTotal').textContent=prompts.length;
+  $('#dashCats').textContent=cats.length;
+  $('#dashMsgs').textContent=msgs.length;
+  $('#dashSaved').textContent=saved.length;
+  const list=$('#dashList');
+  list.innerHTML='';
+  const recent=prompts.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,5);
+  if(!recent.length){list.innerHTML='<div class="empty"><h3>هنوز پرامپتی نداری</h3><p>از بخش «پرامپت‌ها» اضافه کن.</p></div>';return;}
+  recent.forEach(p=>{
+    const cat=cats.find(c=>c.id===p.category)||{icon:'•',name:p.category};
+    const row=document.createElement('div');
+    row.className='prompt-row';
+    row.innerHTML=`<div class="row-cat">${escapeText(cat.icon||'•')}</div><div class="row-main"><div class="row-title">${p.featured?'<span class="row-star">⭐</span>':''}${escapeText(p.title)}</div><div class="row-preview">${escapeText((p.prompt||'').slice(0,80))}</div></div><div class="row-meta">${escapeText(p.model||'—')}</div>`;
     list.appendChild(row);
   });
 }
-
-/* ============================================================
-   PROMPTS PAGE
-   ============================================================ */
-let promptSearchVal = '';
-let promptCatVal = 'all';
-
+let promptSearchVal='',promptCatVal='all';
 function fillCategorySelects(){
-  const cats = DataLayer.getCategories();
-  const sel1 = $('#promptCatFilter');
-  const sel2 = $('#pCategory');
-  const cur1 = sel1.value || 'all';
-  sel1.innerHTML = '<option value="all">همه دسته‌ها</option>' + cats.map(c => `<option value="${escapeText(c.id)}">${escapeText(c.icon + ' ' + c.name)}</option>`).join('');
-  sel1.value = cur1;
-  if (sel2) sel2.innerHTML = cats.map(c => `<option value="${escapeText(c.id)}">${escapeText(c.icon + ' ' + c.name)}</option>`).join('');
+  const cats=DataLayer.getCategories();
+  const s1=$('#promptCatFilter');
+  const s2=$('#pCategory');
+  const cur=s1.value||'all';
+  s1.innerHTML='<option value="all">همه دسته‌ها</option>'+cats.map(c=>`<option value="${escapeText(c.id)}">${escapeText(c.icon+' '+c.name)}</option>`).join('');
+  s1.value=cur;
+  if(s2)s2.innerHTML=cats.map(c=>`<option value="${escapeText(c.id)}">${escapeText(c.icon+' '+c.name)}</option>`).join('');
 }
-
 function renderPromptsPage(){
   fillCategorySelects();
-  const prompts = DataLayer.getPrompts();
-  const cats = DataLayer.getCategories();
-  const list = $('#promptList');
-  const filtered = prompts.filter(p => {
-    const okCat = promptCatVal === 'all' || p.category === promptCatVal;
-    const q = promptSearchVal.toLowerCase();
-    const okQ = !q || p.title.toLowerCase().includes(q) || (p.prompt || '').toLowerCase().includes(q);
-    return okCat && okQ;
-  }).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-  if (!filtered.length) {
-    list.innerHTML = '<div class="empty"><h3>پرامپتی پیدا نشد</h3><p>فیلتر یا جستجو را عوض کن یا پرامپت جدید بساز.</p></div>';
-    return;
-  }
-  list.innerHTML = '';
-  filtered.forEach(p => {
-    const cat = cats.find(c => c.id === p.category) || { icon: '•', name: p.category };
-    const row = document.createElement('div');
-    row.className = 'prompt-row';
-    row.innerHTML = `
-      <div class="row-cat">${escapeText(cat.icon || '•')}</div>
+  const prompts=DataLayer.getPrompts();
+  const cats=DataLayer.getCategories();
+  const list=$('#promptList');
+  const filtered=prompts.filter(p=>{
+    const okCat=promptCatVal==='all'||p.category===promptCatVal;
+    const q=promptSearchVal.toLowerCase();
+    const okQ=!q||p.title.toLowerCase().includes(q)||(p.prompt||'').toLowerCase().includes(q)||(p.tags||[]).some(t=>t.toLowerCase().includes(q));
+    return okCat&&okQ;
+  }).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if(!filtered.length){list.innerHTML='<div class="empty"><h3>پرامپتی پیدا نشد</h3><p>فیلتر یا جستجو را عوض کن.</p></div>';return;}
+  list.innerHTML='';
+  filtered.forEach(p=>{
+    const cat=cats.find(c=>c.id===p.category)||{icon:'•',name:p.category};
+    const row=document.createElement('div');
+    row.className='prompt-row';
+    row.innerHTML=`
+      <div class="row-cat">${escapeText(cat.icon||'•')}</div>
       <div class="row-main">
-        <div class="row-title">${escapeText(p.title)}</div>
-        <div class="row-preview">${escapeText((p.prompt || '').slice(0, 100))}</div>
+        <div class="row-title">${p.featured?'<span class="row-star">⭐</span>':''}${escapeText(p.title)}</div>
+        <div class="row-preview">${escapeText((p.prompt||'').slice(0,100))}</div>
       </div>
-      <div class="row-meta">${escapeText(p.model || '—')}</div>
+      <div class="row-meta">${escapeText(p.model||'—')}</div>
       <div class="row-actions">
         <button class="row-action edit-btn" title="ویرایش"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
         <button class="row-action danger del-btn" title="حذف"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
       </div>
     `;
-    row.querySelector('.edit-btn').addEventListener('click', () => openPromptModal(p));
-    row.querySelector('.del-btn').addEventListener('click', () => {
-      confirmAction('حذف پرامپت', `مطمئنی می‌خوای «${p.title}» رو حذف کنی؟`, () => {
-        const all = DataLayer.getPrompts().filter(x => x.id !== p.id);
+    row.querySelector('.edit-btn').addEventListener('click',()=>openPromptModal(p));
+    row.querySelector('.del-btn').addEventListener('click',()=>{
+      confirmAction('حذف پرامپت',`مطمئنی می‌خوای «${p.title}» رو حذف کنی؟`,()=>{
+        const all=DataLayer.getPrompts().filter(x=>x.id!==p.id);
         DataLayer.savePrompts(all);
         renderPromptsPage();
-        toast('حذف شد', 'success');
+        toast('حذف شد','success');
       });
     });
     list.appendChild(row);
   });
 }
-
-$('#promptSearch').addEventListener('input', e => { promptSearchVal = e.target.value.trim(); renderPromptsPage(); });
-$('#promptCatFilter').addEventListener('change', e => { promptCatVal = e.target.value; renderPromptsPage(); });
-
-/* Prompt modal */
-let editingPromptId = null;
+$('#promptSearch').addEventListener('input',e=>{promptSearchVal=e.target.value.trim();renderPromptsPage();});
+$('#promptCatFilter').addEventListener('change',e=>{promptCatVal=e.target.value;renderPromptsPage();});
+let editingPromptId=null;
 function openPromptModal(p){
-  editingPromptId = p ? p.id : null;
-  $('#promptModalTitle').textContent = p ? 'ویرایش پرامپت' : 'پرامپت جدید';
+  editingPromptId=p?p.id:null;
+  $('#promptModalTitle').textContent=p?'ویرایش پرامپت':'پرامپت جدید';
   fillCategorySelects();
-  $('#promptId').value = p ? p.id : '';
-  $('#pTitle').value = p ? p.title : '';
-  $('#pCategory').value = p ? p.category : (DataLayer.getCategories()[0]?.id || '');
-  $('#pModel').value = p ? (p.model || '') : '';
-  $('#pPrompt').value = p ? p.prompt : '';
+  $('#promptId').value=p?p.id:'';
+  $('#pTitle').value=p?p.title:'';
+  $('#pCategory').value=p?p.category:(DataLayer.getCategories()[0]?.id||'');
+  $('#pModel').value=p?(p.model||''):'';
+  $('#pTags').value=p?((p.tags||[]).join(', ')):'';
+  $('#pPrompt').value=p?p.prompt:'';
+  $('#pFeatured').checked=p?!!p.featured:false;
   $('#promptModal').classList.add('open');
 }
-function closePromptModal(){ $('#promptModal').classList.remove('open'); editingPromptId = null; }
-$('#addPromptBtn').addEventListener('click', () => openPromptModal(null));
-$('#promptModalClose').addEventListener('click', closePromptModal);
-$('#promptCancel').addEventListener('click', closePromptModal);
-$('#promptModal').addEventListener('click', e => { if (e.target === $('#promptModal')) closePromptModal(); });
-
-$('#promptForm').addEventListener('submit', e => {
+function closePromptModal(){$('#promptModal').classList.remove('open');editingPromptId=null;}
+$('#addPromptBtn').addEventListener('click',()=>openPromptModal(null));
+$('#promptModalClose').addEventListener('click',closePromptModal);
+$('#promptCancel').addEventListener('click',closePromptModal);
+$('#promptModal').addEventListener('click',e=>{if(e.target===$('#promptModal'))closePromptModal();});
+$('#promptForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const title = $('#pTitle').value.trim();
-  const category = $('#pCategory').value;
-  const model = $('#pModel').value.trim();
-  const prompt = $('#pPrompt').value.trim();
-  if (!title || !category || !prompt) return toast('همه فیلدهای ستاره‌دار را پر کن', 'error');
-
-  const all = DataLayer.getPrompts();
-  if (editingPromptId) {
-    const idx = all.findIndex(x => x.id === editingPromptId);
-    if (idx >= 0) {
-      all[idx] = { ...all[idx], title, category, model, prompt, updatedAt: Date.now() };
-    }
-    toast('ویرایش شد ✅', 'success');
-  } else {
-    all.push({ id: uid(), title, category, model, prompt, createdAt: Date.now() });
-    toast('اضافه شد ✅', 'success');
+  const title=$('#pTitle').value.trim();
+  const category=$('#pCategory').value;
+  const model=$('#pModel').value.trim();
+  const tagsRaw=$('#pTags').value.trim();
+  const prompt=$('#pPrompt').value.trim();
+  const featured=$('#pFeatured').checked;
+  if(!title||!category||!prompt)return toast('همه فیلدهای ستاره‌دار را پر کن','error');
+  const tags=tagsRaw?tagsRaw.split(',').map(t=>t.trim()).filter(Boolean):[];
+  const all=DataLayer.getPrompts();
+  if(editingPromptId){
+    const idx=all.findIndex(x=>x.id===editingPromptId);
+    if(idx>=0)all[idx]={...all[idx],title,category,model,tags,featured,prompt,updatedAt:Date.now()};
+    toast('ویرایش شد ✅','success');
+  }else{
+    all.push({id:uid(),title,category,model,tags,featured,prompt,createdAt:Date.now()});
+    toast('اضافه شد ✅','success');
   }
   DataLayer.savePrompts(all);
   closePromptModal();
   renderPromptsPage();
 });
-
-/* ============================================================
-   CATEGORIES PAGE
-   ============================================================ */
 function renderCategoriesPage(){
-  const cats = DataLayer.getCategories();
-  const prompts = DataLayer.getPrompts();
-  const list = $('#catList');
-  if (!cats.length) {
-    list.innerHTML = '<div class="empty"><h3>دسته‌بندی نداری</h3><p>یه دسته جدید بساز.</p></div>';
-    return;
-  }
-  list.innerHTML = '';
-  cats.forEach(c => {
-    const count = prompts.filter(p => p.category === c.id).length;
-    const row = document.createElement('div');
-    row.className = 'prompt-row';
-    row.innerHTML = `
-      <div class="row-cat">${escapeText(c.icon || '•')}</div>
-      <div class="row-main">
-        <div class="row-title">${escapeText(c.name)}</div>
-        <div class="row-preview">${count} پرامپت</div>
-      </div>
+  const cats=DataLayer.getCategories();
+  const prompts=DataLayer.getPrompts();
+  const list=$('#catList');
+  if(!cats.length){list.innerHTML='<div class="empty"><h3>دسته‌بندی نداری</h3><p>یه دسته جدید بساز.</p></div>';return;}
+  list.innerHTML='';
+  cats.forEach(c=>{
+    const count=prompts.filter(p=>p.category===c.id).length;
+    const row=document.createElement('div');
+    row.className='prompt-row';
+    row.innerHTML=`
+      <div class="row-cat">${escapeText(c.icon||'•')}</div>
+      <div class="row-main"><div class="row-title">${escapeText(c.name)}</div><div class="row-preview">${count} پرامپت</div></div>
       <div class="row-actions">
         <button class="row-action edit-btn" title="ویرایش"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
         <button class="row-action danger del-btn" title="حذف"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
       </div>
     `;
-    row.querySelector('.edit-btn').addEventListener('click', () => openCatModal(c));
-    row.querySelector('.del-btn').addEventListener('click', () => {
-      if (count > 0) return toast('اول پرامپت‌های این دسته را حذف/جابجا کن', 'error');
-      confirmAction('حذف دسته', `مطمئنی می‌خوای «${c.name}» رو حذف کنی؟`, () => {
-        const all = DataLayer.getCategories().filter(x => x.id !== c.id);
+    row.querySelector('.edit-btn').addEventListener('click',()=>openCatModal(c));
+    row.querySelector('.del-btn').addEventListener('click',()=>{
+      if(count>0)return toast('اول پرامپت‌های این دسته را حذف/جابجا کن','error');
+      confirmAction('حذف دسته',`مطمئنی می‌خوای «${c.name}» رو حذف کنی؟`,()=>{
+        const all=DataLayer.getCategories().filter(x=>x.id!==c.id);
         DataLayer.saveCategories(all);
         renderCategoriesPage();
-        toast('حذف شد', 'success');
+        toast('حذف شد','success');
       });
     });
     list.appendChild(row);
   });
 }
-
-let editingCatId = null;
+let editingCatId=null;
 function openCatModal(c){
-  editingCatId = c ? c.id : null;
-  $('#catModalTitle').textContent = c ? 'ویرایش دسته' : 'دسته جدید';
-  $('#catId').value = c ? c.id : '';
-  $('#catName').value = c ? c.name : '';
-  $('#catIcon').value = c ? (c.icon || '') : '';
+  editingCatId=c?c.id:null;
+  $('#catModalTitle').textContent=c?'ویرایش دسته':'دسته جدید';
+  $('#catId').value=c?c.id:'';
+  $('#catName').value=c?c.name:'';
+  $('#catIcon').value=c?(c.icon||''):'';
   $('#catModal').classList.add('open');
 }
-function closeCatModal(){ $('#catModal').classList.remove('open'); editingCatId = null; }
-$('#addCatBtn').addEventListener('click', () => openCatModal(null));
-$('#catModalClose').addEventListener('click', closeCatModal);
-$('#catCancel').addEventListener('click', closeCatModal);
-$('#catModal').addEventListener('click', e => { if (e.target === $('#catModal')) closeCatModal(); });
-
-$('#catForm').addEventListener('submit', e => {
+function closeCatModal(){$('#catModal').classList.remove('open');editingCatId=null;}
+$('#addCatBtn').addEventListener('click',()=>openCatModal(null));
+$('#catModalClose').addEventListener('click',closeCatModal);
+$('#catCancel').addEventListener('click',closeCatModal);
+$('#catModal').addEventListener('click',e=>{if(e.target===$('#catModal'))closeCatModal();});
+$('#catForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const name = $('#catName').value.trim();
-  const icon = $('#catIcon').value.trim() || '•';
-  if (!name) return toast('نام دسته را وارد کن', 'error');
-  const all = DataLayer.getCategories();
-  if (editingCatId) {
-    const idx = all.findIndex(x => x.id === editingCatId);
-    if (idx >= 0) { all[idx] = { ...all[idx], name, icon }; }
-    toast('ویرایش شد ✅', 'success');
-  } else {
-    const id = name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') || uid();
-    all.push({ id, name, icon });
-    toast('اضافه شد ✅', 'success');
+  const name=$('#catName').value.trim();
+  const icon=$('#catIcon').value.trim()||'•';
+  if(!name)return toast('نام دسته را وارد کن','error');
+  const all=DataLayer.getCategories();
+  if(editingCatId){
+    const idx=all.findIndex(x=>x.id===editingCatId);
+    if(idx>=0)all[idx]={...all[idx],name,icon};
+    toast('ویرایش شد ✅','success');
+  }else{
+    const id=name.toLowerCase().replace(/\s+/g,'-').replace(/[^\w\u0600-\u06FF-]/g,'')||uid();
+    all.push({id,name,icon});
+    toast('اضافه شد ✅','success');
   }
   DataLayer.saveCategories(all);
   closeCatModal();
   renderCategoriesPage();
 });
-
-/* ============================================================
-   MESSAGES PAGE
-   ============================================================ */
 function renderMessagesPage(){
-  const msgs = DataLayer.getMessages();
-  const list = $('#msgList');
-  if (!msgs.length) {
-    list.innerHTML = '<div class="empty"><h3>پیامی نداری</h3><p>پیام‌های فرم تماس اینجا نمایش داده می‌شوند.</p></div>';
-    return;
-  }
-  list.innerHTML = '';
-  msgs.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).forEach(m => {
-    const row = document.createElement('div');
-    row.className = 'prompt-row';
-    row.innerHTML = `
+  const msgs=DataLayer.getMessages();
+  const list=$('#msgList');
+  if(!msgs.length){list.innerHTML='<div class="empty"><h3>پیامی نداری</h3><p>پیام‌های فرم تماس اینجا نمایش داده می‌شوند.</p></div>';return;}
+  list.innerHTML='';
+  msgs.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).forEach(m=>{
+    const row=document.createElement('div');
+    row.className='prompt-row';
+    row.innerHTML=`
       <div class="row-cat">✉️</div>
       <div class="row-main">
-        <div class="row-title">${escapeText(m.name || 'ناشناس')} — ${escapeText(m.email || '—')}</div>
-        <div class="row-preview">${escapeText((m.message || '').slice(0, 120))}</div>
+        <div class="row-title">${escapeText(m.name||'ناشناس')} — ${escapeText(m.email||'—')}</div>
+        <div class="row-preview">${escapeText((m.message||'').slice(0,120))}</div>
       </div>
-      <div class="row-actions">
-        <button class="row-action danger del-btn" title="حذف"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
-      </div>
+      <div class="row-actions"><button class="row-action danger del-btn" title="حذف"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button></div>
     `;
-    row.querySelector('.del-btn').addEventListener('click', () => {
-      confirmAction('حذف پیام', 'مطمئنی؟', () => {
-        const all = DataLayer.getMessages().filter(x => x.id !== m.id);
+    row.querySelector('.del-btn').addEventListener('click',()=>{
+      confirmAction('حذف پیام','مطمئنی؟',()=>{
+        const all=DataLayer.getMessages().filter(x=>x.id!==m.id);
         DataLayer.saveMessages(all);
         renderMessagesPage();
-        toast('حذف شد', 'success');
+        toast('حذف شد','success');
       });
     });
     list.appendChild(row);
   });
 }
-
-/* ============================================================
-   SETTINGS
-   ============================================================ */
-$('#changeKeyBtn').addEventListener('click', () => {
-  const oldK = $('#oldKey').value.trim();
-  const newK = $('#newKey').value.trim();
-  const newK2 = $('#newKey2').value.trim();
-  const err = $('#settingsErr');
-  err.textContent = '';
-  if (oldK !== DataLayer.getAdminKey()) { err.textContent = 'رمز فعلی اشتباه است'; return; }
-  if (!newK || newK.length < 4) { err.textContent = 'رمز جدید حداقل ۴ کاراکتر باشد'; return; }
-  if (newK !== newK2) { err.textContent = 'رمزهای جدید یکسان نیستند'; return; }
+$('#changeKeyBtn').addEventListener('click',()=>{
+  const oldK=$('#oldKey').value.trim();
+  const newK=$('#newKey').value.trim();
+  const newK2=$('#newKey2').value.trim();
+  const err=$('#settingsErr');
+  err.textContent='';
+  if(oldK!==DataLayer.getAdminKey()){err.textContent='رمز فعلی اشتباه است';return;}
+  if(!newK||newK.length<4){err.textContent='رمز جدید حداقل ۴ کاراکتر باشد';return;}
+  if(newK!==newK2){err.textContent='رمزهای جدید یکسان نیستند';return;}
   DataLayer.setAdminKey(newK);
-  $('#oldKey').value = ''; $('#newKey').value = ''; $('#newKey2').value = '';
-  toast('رمز تغییر کرد ✅', 'success');
+  $('#oldKey').value='';$('#newKey').value='';$('#newKey2').value='';
+  toast('رمز تغییر کرد ✅','success');
 });
-
-$('#exportBtn').addEventListener('click', () => {
-  const data = {
-    prompts: DataLayer.getPrompts(),
-    categories: DataLayer.getCategories(),
-    messages: DataLayer.getMessages(),
-    exportedAt: new Date().toISOString()
-  };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'blu-prompt-backup-' + Date.now() + '.json';
-  a.click();
+$('#exportBtn').addEventListener('click',()=>{
+  const data={prompts:DataLayer.getPrompts(),categories:DataLayer.getCategories(),messages:DataLayer.getMessages(),exportedAt:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='blu-prompt-backup-'+Date.now()+'.json';a.click();
   URL.revokeObjectURL(url);
-  toast('خروجی گرفته شد ✅', 'success');
+  toast('خروجی گرفته شد ✅','success');
 });
-
-$('#importBtn').addEventListener('click', () => $('#importFile').click());
-$('#importFile').addEventListener('change', e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const data = JSON.parse(reader.result);
-      if (data.prompts) DataLayer.savePrompts(data.prompts);
-      if (data.categories) DataLayer.saveCategories(data.categories);
-      if (data.messages) DataLayer.saveMessages(data.messages);
-      toast('وارد شد ✅', 'success');
+$('#importBtn').addEventListener('click',()=>$('#importFile').click());
+$('#importFile').addEventListener('change',e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(data.prompts)DataLayer.savePrompts(data.prompts);
+      if(data.categories)DataLayer.saveCategories(data.categories);
+      if(data.messages)DataLayer.saveMessages(data.messages);
+      toast('وارد شد ✅','success');
       renderDashboard();
-    } catch { toast('فایل معتبر نیست', 'error'); }
+    }catch{toast('فایل معتبر نیست','error');}
   };
   reader.readAsText(file);
-  e.target.value = '';
+  e.target.value='';
 });
-
-$('#resetBtn').addEventListener('click', () => {
-  confirmAction('بازنشانی همه داده‌ها', 'همه پرامپت‌ها، دسته‌ها و پیام‌ها حذف می‌شوند. مطمئنی؟', () => {
+$('#resetBtn').addEventListener('click',()=>{
+  confirmAction('بازنشانی همه داده‌ها','همه پرامپت‌ها، دسته‌ها و پیام‌ها حذف می‌شوند. مطمئنی؟',()=>{
     DataLayer.savePrompts([]);
     DataLayer.saveCategories(DEFAULT_CATEGORIES);
     DataLayer.saveMessages([]);
-    toast('بازنشانی شد', 'success');
+    toast('بازنشانی شد','success');
     renderDashboard();
   });
 });
-
-/* ============================================================
-   CONFIRM MODAL
-   ============================================================ */
-let confirmCallback = null;
-function confirmAction(title, body, cb){
-  $('#confirmTitle').textContent = title;
-  $('#confirmBody').textContent = body;
-  confirmCallback = cb;
+let confirmCallback=null;
+function confirmAction(title,body,cb){
+  $('#confirmTitle').textContent=title;
+  $('#confirmBody').textContent=body;
+  confirmCallback=cb;
   $('#confirmModal').classList.add('open');
 }
-function closeConfirm(){ $('#confirmModal').classList.remove('open'); confirmCallback = null; }
-$('#confirmClose').addEventListener('click', closeConfirm);
-$('#confirmNo').addEventListener('click', closeConfirm);
-$('#confirmYes').addEventListener('click', () => {
-  if (typeof confirmCallback === 'function') confirmCallback();
-  closeConfirm();
-});
-$('#confirmModal').addEventListener('click', e => { if (e.target === $('#confirmModal')) closeConfirm(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePromptModal(); closeCatModal(); closeConfirm(); } });
-
-/* ============================================================
-   INIT APP
-   ============================================================ */
-let appInited = false;
-function initApp(){
-  if (appInited) { renderDashboard(); return; }
-  appInited = true;
-  fillCategorySelects();
-  renderDashboard();
-  gotoPage('dashboard');
-}
-
-/* ============================================================
-   BOOT
-   ============================================================ */
-if (DataLayer.isLoggedIn()) {
-  showApp();
-} else {
-  showLogin();
-}
+function closeConfirm(){$('#confirmModal').classList.remove('open');confirmCallback=null;}
+$('#confirmClose').addEventListener('click',closeConfirm);
+$('#confirmNo').addEventListener('click',closeConfirm);
+$('#confirmYes').addEventListener('click',()=>{if(typeof confirmCallback==='function')confirmCallback();closeConfirm();});
+$('#confirmModal').addEventListener('click',e=>{if(e.target===$('#confirmModal'))closeConfirm();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePromptModal();closeCatModal();closeConfirm();}});
+let appInited=false;
+function initApp(){if(appInited){renderDashboard();return;}appInited=true;fillCategorySelects();renderDashboard();gotoPage('dashboard');}
+if(DataLayer.isLoggedIn()){showApp();}else{showLogin();}
 </script>
 </body>
 </html>
