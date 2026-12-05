@@ -1,8 +1,9 @@
-const CACHE = 'blu-prompt-v2';
+const CACHE = 'blu-prompt-v1';
 const ASSETS = [
   './',
   './index.html',
   './prompts.html',
+  './course.html',
   './about.html',
   './contact.html',
   './admin.html',
@@ -27,11 +28,12 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  // network-first for HTML, cache-first for others
+  
   const url = new URL(e.request.url);
   const isHTML = e.request.headers.get('accept')?.includes('text/html');
 
   if (isHTML) {
+    // برای صفحات HTML، اول سراغ اینترنت برو، اگه نبود از کش بیار
     e.respondWith(
       fetch(e.request)
         .then(res => {
@@ -42,6 +44,7 @@ self.addEventListener('fetch', e => {
         .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
     );
   } else {
+    // برای بقیه فایل‌ها (عکس، CSS، JS)، اول از کش بیار
     e.respondWith(
       caches.match(e.request).then(cached => {
         if (cached) return cached;
