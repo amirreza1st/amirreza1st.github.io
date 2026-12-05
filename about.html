@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0ea5e9" />
+<meta name="description" content="درباره Blu Prompt — کتابخانه پرامپت هوش مصنوعی" />
+<title>درباره ما — Blu Prompt</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💙</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f8fafc;--bg-2:#fff;--bg-3:#f1f5f9;
+  --fg:#0f172a;--fg-dim:#475569;--fg-dimmer:#94a3b8;
+  --line:#e2e8f0;--line-2:#cbd5e1;
+  --brand:#0ea5e9;--brand-2:#3b82f6;--brand-3:#06b6d4;
+  --brand-glow:rgba(14,165,233,0.25);
+  --success:#10b981;--danger:#ef4444;--warning:#f59e0b;
+  --radius:14px;--radius-sm:10px;--radius-lg:20px;
+  --ease:cubic-bezier(.4,0,.2,1);--t:.25s var(--ease);
+  --font:'Inter','Vazirmatn',system-ui,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0a1628;--bg-2:#0f1f35;--bg-3:#152840;
+  --fg:#f0f9ff;--fg-dim:#94a3b8;--fg-dimmer:#64748b;
+  --line:#1e3a5f;--line-2:#2d4a6e;
+  --brand-glow:rgba(14,165,233,0.4);
+}
+html[dir="rtl"]{--font:'Vazirmatn','Inter',system-ui,sans-serif;}
+html,body{min-height:100%;overflow-x:hidden;scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t);}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+img{max-width:100%;display:block;}
+::selection{background:var(--brand);color:#fff;}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px;}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:5px;}
+::-webkit-scrollbar-thumb:hover{background:var(--brand);}
+
+.bg-blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:0.15;pointer-events:none;z-index:-1;}
+.blob-1{width:500px;height:500px;top:-100px;right:-100px;background:var(--brand);}
+.blob-2{width:400px;height:400px;bottom:-100px;left:-100px;background:var(--brand-3);}
+html[data-theme="dark"] .bg-blob{opacity:0.25;}
+
+.header{position:sticky;top:0;z-index:50;background:rgba(248,250,252,0.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background var(--t),border-color var(--t);}
+html[data-theme="dark"] .header{background:rgba(10,22,40,0.8);}
+.header-inner{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:-0.02em;cursor:pointer;}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-3));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;font-weight:900;box-shadow:0 6px 20px var(--brand-glow);}
+.logo-text .blu{color:var(--brand);}
+.logo-text .prompt{color:var(--fg);}
+.nav{display:flex;align-items:center;gap:4px;}
+.nav a{padding:8px 14px;border-radius:10px;font-weight:600;font-size:0.9rem;color:var(--fg-dim);transition:all var(--t);}
+.nav a:hover{background:var(--bg-3);color:var(--fg);}
+.nav a.active{background:var(--brand);color:#fff;}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.icon-btn{width:40px;height:40px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all var(--t);}
+.icon-btn:hover{background:var(--bg-3);border-color:var(--brand);color:var(--brand);transform:translateY(-1px);}
+.icon-btn svg{width:18px;height:18px;fill:currentColor;}
+
+.btn{padding:10px 20px;border-radius:10px;font-weight:700;font-size:0.88rem;transition:all var(--t);display:inline-flex;align-items:center;gap:8px;justify-content:center;}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;box-shadow:0 4px 16px var(--brand-glow);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--brand-glow);}
+.btn-outline{background:transparent;border:1px solid var(--line-2);color:var(--fg);}
+.btn-outline:hover{background:var(--bg-3);border-color:var(--brand);color:var(--brand);}
+.btn svg{width:16px;height:16px;fill:currentColor;}
+
+/* HERO */
+.page-hero{max-width:900px;margin:0 auto;padding:70px 24px 40px;text-align:center;}
+.page-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);font-size:0.8rem;font-weight:600;color:var(--fg-dim);margin-bottom:20px;}
+.page-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:900;line-height:1.15;letter-spacing:-0.03em;margin-bottom:16px;}
+.page-hero h1 .grad{background:linear-gradient(135deg,var(--brand),var(--brand-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.page-hero p{font-size:1.05rem;color:var(--fg-dim);max-width:600px;margin:0 auto;}
+
+/* CONTENT */
+.container{max-width:900px;margin:0 auto;padding:20px 24px 80px;}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px;margin-bottom:20px;transition:all var(--t);}
+.card:hover{border-color:var(--brand);box-shadow:0 12px 32px rgba(14,165,233,0.1);}
+.card h2{font-size:1.4rem;font-weight:900;margin-bottom:14px;letter-spacing:-0.02em;}
+.card p{font-size:0.95rem;color:var(--fg-dim);line-height:1.9;margin-bottom:14px;}
+.card p:last-child{margin-bottom:0;}
+.card strong{color:var(--fg);font-weight:800;}
+
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px;}
+.value-card{background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:all var(--t);}
+.value-card:hover{border-color:var(--brand);transform:translateY(-3px);}
+.value-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-3));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;margin-bottom:12px;}
+.value-card h3{font-size:1rem;font-weight:800;margin-bottom:6px;}
+.value-card p{font-size:0.85rem;color:var(--fg-dim);margin:0;line-height:1.6;}
+
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0;}
+.stat-box{background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;}
+.stat-box .num{font-size:2rem;font-weight:900;color:var(--brand);letter-spacing:-0.02em;line-height:1;}
+.stat-box .lbl{font-size:0.78rem;color:var(--fg-dim);font-weight:600;margin-top:6px;}
+
+.cta-card{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:var(--radius-lg);padding:40px;text-align:center;color:#fff;margin-top:20px;position:relative;overflow:hidden;}
+.cta-card::before{content:"";position:absolute;top:-50%;right:-10%;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.15);}
+.cta-card > *{position:relative;z-index:1;}
+.cta-card h2{font-size:1.6rem;font-weight:900;margin-bottom:10px;letter-spacing:-0.02em;}
+.cta-card p{opacity:0.95;margin-bottom:20px;font-size:0.95rem;}
+.cta-card .btn{background:#fff;color:var(--brand);}
+.cta-card .btn:hover{background:#f0f9ff;}
+
+.footer{background:var(--bg-2);border-top:1px solid var(--line);padding:48px 24px 24px;margin-top:40px;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;margin-bottom:32px;}
+.footer-col h4{font-size:0.9rem;font-weight:800;margin-bottom:14px;color:var(--fg);}
+.footer-col a,.footer-col p{display:block;font-size:0.85rem;color:var(--fg-dim);margin-bottom:10px;transition:color var(--t);}
+.footer-col a:hover{color:var(--brand);}
+.footer-brand{max-width:320px;}
+.footer-brand .logo{margin-bottom:12px;}
+.footer-brand p{font-size:0.85rem;color:var(--fg-dim);line-height:1.7;}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--line);font-size:0.82rem;color:var(--fg-dimmer);flex-wrap:wrap;gap:12px;}
+.footer-social{display:flex;gap:8px;}
+.footer-social a{width:36px;height:36px;border-radius:8px;background:var(--bg-3);display:flex;align-items:center;justify-content:center;transition:all var(--t);}
+.footer-social a:hover{background:var(--brand);color:#fff;}
+.footer-social svg{width:16px;height:16px;fill:currentColor;}
+
+@media (max-width:768px){
+  .nav{display:none;}
+  .header-inner{padding:12px 16px;}
+  .page-hero{padding:40px 16px 30px;}
+  .container{padding:16px 16px 60px;}
+  .card{padding:22px;}
+  .cta-card{padding:28px 20px;}
+  .footer{padding:32px 16px 20px;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}
+</style>
+</head>
+<body>
+<div class="bg-blob blob-1"></div>
+<div class="bg-blob blob-2"></div>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" onclick="location.href='index.html'">
+      <div class="logo-mark">B</div>
+      <div class="logo-text"><span class="blu">Blu</span><span class="prompt">Prompt</span></div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">خانه</a>
+      <a href="prompts.html">پرامپت‌ها</a>
+      <a href="about.html" class="active">درباره</a>
+      <a href="contact.html">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر تم">
+        <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-badge">💙 درباره Blu Prompt</div>
+  <h1>ما پرامپت‌ها را <span class="grad">ساده</span> می‌کنیم</h1>
+  <p>کتابخانه‌ای از بهترین پرامپت‌های هوش مصنوعی، دسته‌بندی‌شده و آماده استفاده — رایگان برای همه.</p>
+</section>
+
+<div class="container">
+  <div class="card">
+    <h2>داستان ما</h2>
+    <p>Blu Prompt از یه ایده ساده شروع شد: <strong>پرامپت خوب، نتیجه خوب می‌ده.</strong> خیلی‌ها نمی‌دونن چطور با هوش مصنوعی حرف بزنن و بهترین جواب رو بگیرن. ما اینجاییم که این فاصله رو پر کنیم.</p>
+    <p>هر پرامپت توی این کتابخانه با دقت انتخاب و تست شده تا مطمئن بشیم واقعاً کار می‌کنه. چه بخوای داستان بنویسی، چه کد بزنی، چه تصویر بسازی — اینجا یه پرامپت آماده برات داریم.</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box"><div class="num" id="statTotal">0</div><div class="lbl">پرامپت</div></div>
+    <div class="stat-box"><div class="num" id="statCats">0</div><div class="lbl">دسته‌بندی</div></div>
+    <div class="stat-box"><div class="num">100%</div><div class="lbl">رایگان</div></div>
+  </div>
+
+  <div class="card">
+    <h2>ارزش‌های ما</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🎯</div>
+        <h3>کیفیت</h3>
+        <p>هر پرامپت تست شده و فقط بهترین‌ها منتشر می‌شن.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🆓</div>
+        <h3>رایگان</h3>
+        <p>همه پرامپت‌ها بدون هزینه و بدون ثبت‌نام در دسترس هستن.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⚡</div>
+        <h3>سرعت</h3>
+        <p>با یه کلیک کپی کن و مستقیم توی هوش مصنوعی پیست کن.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🌍</div>
+        <h3>دوزبانه</h3>
+        <p>پرامپت‌ها به فارسی و انگلیسی، مناسب همه.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>چطور کار می‌کنه؟</h2>
+    <p><strong>۱.</strong> از بین دسته‌بندی‌ها یا با جستجو، پرامپت مورد نظرت رو پیدا کن.</p>
+    <p><strong>۲.</strong> روی کارت کلیک کن تا متن کامل رو ببینی.</p>
+    <p><strong>۳.</strong> با یه کلیک کپی کن و توی ChatGPT، Claude، Midjourney یا هر ابزار دیگه‌ای پیست کن.</p>
+    <p><strong>۴.</strong> بخش‌های <code style="background:var(--bg-3);padding:2px 6px;border-radius:4px">[متغیر]</code> رو با اطلاعات خودت پر کن.</p>
+  </div>
+
+  <div class="cta-card">
+    <h2>آماده‌ای شروع کنی؟</h2>
+    <p>کتابخانه پرامپت‌ها منتظرته — رایگان و بدون محدودیت.</p>
+    <a href="prompts.html" class="btn">مشاهده پرامپت‌ها →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <div class="logo">
+          <div class="logo-mark">B</div>
+          <div class="logo-text"><span class="blu">Blu</span><span class="prompt">Prompt</span></div>
+        </div>
+        <p>کتابخانه پرامپت‌های حرفه‌ای هوش مصنوعی. رایگان، دسته‌بندی‌شده و آماده استفاده.</p>
+      </div>
+      <div class="footer-col">
+        <h4>لینک‌ها</h4>
+        <a href="index.html">خانه</a>
+        <a href="prompts.html">پرامپت‌ها</a>
+        <a href="about.html">درباره ما</a>
+        <a href="contact.html">تماس</a>
+      </div>
+      <div class="footer-col">
+        <h4>دسته‌بندی‌ها</h4>
+        <a href="prompts.html?cat=writing">نویسه‌نویسی</a>
+        <a href="prompts.html?cat=image">تصویرسازی</a>
+        <a href="prompts.html?cat=code">برنامه‌نویسی</a>
+        <a href="prompts.html?cat=marketing">بازاریابی</a>
+      </div>
+      <div class="footer-col">
+        <h4>ارتباط</h4>
+        <a href="https://t.me/rewhi" target="_blank" rel="noopener">تلگرام</a>
+        <a href="https://instagram.com/amirrezkhalili" target="_blank" rel="noopener">اینستاگرام</a>
+        <a href="mailto:hello@bluprompt.ir">ایمیل</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Blu Prompt — ساخته شده با 💙</span>
+      <div class="footer-social">
+        <a href="https://t.me/rewhi" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+        <a href="https://instagram.com/amirrezkhalili" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.18 8.8 2.16 12 2.16zm0 5.68a4.16 4.16 0 1 0 0 8.32 4.16 4.16 0 0 0 0-8.32zm0 6.86a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zm5.31-8.03a.97.97 0 1 1-1.94 0 .97.97 0 0 1 1.94 0z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const $ = (s, ctx = document) => ctx.querySelector(s);
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  try { localStorage.setItem('blu_theme', JSON.stringify(theme)); } catch {}
+  const icon = $('#themeIcon');
+  if (!icon) return;
+  if (theme === 'dark') {
+    icon.setAttribute('d', 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2v-2H2v2zm18 0h2v-2h-2v2zM11 2v2h2V2h-2zm0 18v2h2v-2h-2zM5.99 4.58 4.58 5.99l1.41 1.41 1.41-1.41-1.41-1.41zm12.02 12.02-1.41 1.41 1.41 1.41 1.41-1.41-1.41-1.41zM5.99 19.42l1.41 1.41 1.41-1.41-1.41-1.41-1.41 1.41zm12.02-12.02 1.41 1.41 1.41-1.41-1.41-1.41-1.41 1.41z');
+  } else {
+    icon.setAttribute('d', 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z');
+  }
+}
+(function(){
+  let theme = 'light';
+  try { const v = localStorage.getItem('blu_theme'); if (v) theme = JSON.parse(v); } catch {}
+  applyTheme(theme);
+})();
+$('#themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+// آمار
+try {
+  const prompts = JSON.parse(localStorage.getItem('blu_prompts') || '[]');
+  const cats = JSON.parse(localStorage.getItem('blu_categories') || '[]');
+  if ($('#statTotal')) $('#statTotal').textContent = prompts.length;
+  if ($('#statCats')) $('#statCats').textContent = cats.length;
+} catch {}
+</script>
+</body>
+</html>
